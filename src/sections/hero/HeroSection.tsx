@@ -15,7 +15,7 @@ const winampTracks = [
 ]
 
 const playerButton =
-  'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-slate-600 bg-[linear-gradient(180deg,#f8fafc_0%,#cbd5e1_50%,#94a3b8_100%)] p-0 text-slate-800 shadow-[0_2px_4px_rgba(0,0,0,.35),inset_1px_1px_1px_white,inset_-1px_-1px_1px_#64748b] transition hover:-translate-y-px hover:bg-slate-50 active:translate-y-px disabled:cursor-default disabled:opacity-65'
+  'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-slate-600 bg-[linear-gradient(180deg,#f8fafc_0%,#cbd5e1_50%,#94a3b8_100%)] p-0 text-slate-800 shadow-[0_2px_4px_rgba(0,0,0,.35),inset_1px_1px_1px_white,inset_-1px_-1px_1px_#64748b] transition hover:-translate-y-px hover:bg-slate-50 active:translate-y-px disabled:cursor-default disabled:opacity-65 max-[480px]:h-11 max-[480px]:w-11'
 const playerWindowButton =
   'flex h-[10px] w-[10px] items-center justify-center rounded-[1px] border border-[#1a2840] bg-[#2a3d5e] p-0 text-[8px] leading-[8px] text-slate-400 hover:bg-[#5b3da5] hover:text-white'
 
@@ -61,10 +61,10 @@ function HeroSection({ onOpenBooklet }: HeroSectionProps) {
   const progress = (elapsed / track.duration) * 100
 
   return (
-    <header className="relative mb-8 w-full overflow-hidden border-b-2 border-white/10 bg-[#080d18] max-[768px]:mb-[18px]" id="beranda">
+    <header className="relative mb-8 w-full overflow-hidden border-b-2 border-white/10 bg-[#080d18] max-[768px]:mb-3" id="beranda">
       <div className="relative w-full overflow-hidden">
         <div className="mx-auto grid min-h-[clamp(560px,calc(100svh-52px),900px)] w-full max-w-[1600px] grid-cols-[1fr_1.05fr] bg-[#080d18] max-[960px]:min-h-0 max-[960px]:grid-cols-1 max-[768px]:min-h-0">
-          <div className="z-[2] flex flex-col justify-between border-r border-purple-500/15 bg-[linear-gradient(145deg,#0e071c_0%,#1b0e36_100%)] px-[clamp(24px,4.5vw,64px)] py-11 text-slate-100 max-[768px]:border-0 max-[768px]:bg-[#090e24] max-[768px]:px-3.5 max-[768px]:py-5">
+          <div className="z-[2] flex flex-col justify-between border-r border-purple-500/15 bg-[linear-gradient(145deg,#0e071c_0%,#1b0e36_100%)] px-[clamp(24px,4.5vw,64px)] py-11 text-slate-100 max-[768px]:border-0 max-[768px]:bg-[#090e24] max-[768px]:px-4 max-[768px]:py-6 max-[480px]:py-5">
             <div>
               <div className="mb-3 inline-flex items-center gap-2 font-mono text-[11px] font-bold tracking-[.8px] text-purple-300 max-[768px]:mb-2 max-[768px]:text-[10px]">
                 <span className="h-1.5 w-1.5 rounded-full bg-purple-500 shadow-[0_0_8px_#a855f7]" />
@@ -76,13 +76,13 @@ function HeroSection({ onOpenBooklet }: HeroSectionProps) {
               <h1 className="mb-3 block font-[Aileron] text-[clamp(48px,6vw,76px)] leading-[1.05] font-black tracking-[-.5px] text-white uppercase [text-shadow:0_4px_18px_rgba(0,0,0,.85),0_0_30px_rgba(25,34,113,.8)] max-[768px]:mb-2.5 max-[768px]:text-[clamp(30px,8vw,38px)] max-[768px]:leading-[1.12] max-[768px]:tracking-[-.3px]">
                 CAKRAWALA<span className="inline-block font-black text-[#fd47d6] [text-shadow:0_0_28px_rgba(253,71,214,.85),0_4px_18px_rgba(0,0,0,.9)] max-[480px]:block">FESTIVAL</span>
               </h1>
-              <p className="mb-6 max-w-[460px] text-[14.5px] leading-[1.68] text-slate-200 max-[768px]:mb-3.5 max-[768px]:text-[13px] max-[768px]:leading-[1.55] max-[768px]:text-slate-300">
+              <p className="mb-6 max-w-[460px] text-[14.5px] leading-[1.68] text-slate-200 max-[768px]:mb-4 max-[768px]:text-[14px] max-[768px]:leading-[1.6] max-[768px]:text-slate-300">
                 <strong>&quot;Turn Your Spark Into Impact&quot;</strong> — <em>&quot;Your Spark. Your Moment. Your Impact.&quot;</em>
                 <br />
                 Ajang kreativitas, edukasi, dan festival kompetitif terintegrasi untuk pelajar SMA/SMK/MA serta mahasiswa se-Indonesia.
               </p>
               <Countdown />
-              <div className="mb-6 mt-6 flex flex-wrap items-center gap-3 max-[400px]:grid max-[400px]:grid-cols-1">
+              <div className="mb-6 mt-6 flex flex-wrap items-center gap-3 max-[480px]:grid max-[480px]:grid-cols-1 max-[768px]:mb-2 max-[768px]:mt-5">
                 <a className="relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full border-[1.5px] border-white/45 bg-[linear-gradient(135deg,#fd47d6_0%,#7c3aed_50%,#192271_100%)] px-6 py-3 text-[13px] font-extrabold tracking-[.8px] text-white shadow-[0_4px_18px_rgba(253,71,214,.45),inset_0_2px_3px_rgba(255,255,255,.7)] transition duration-200 before:pointer-events-none before:absolute before:inset-x-[15%] before:top-px before:h-[42%] before:rounded-full before:bg-[linear-gradient(180deg,rgba(255,255,255,.7)_0%,rgba(255,255,255,.08)_100%)] before:content-[''] hover:-translate-y-0.5 hover:border-white hover:bg-[linear-gradient(135deg,#e0ff00_0%,#fd47d6_100%)] hover:text-[#090e24] hover:shadow-[0_6px_24px_rgba(224,255,0,.6),inset_0_2px_4px_rgba(255,255,255,.9)] max-[480px]:min-h-12 max-[480px]:w-full max-[480px]:px-2 max-[480px]:text-[13px]" href="https://wa.me/62815347557" target="_blank" rel="noreferrer" title="Daftar Sekarang ke Cakfest Vol.2">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                     <polygon points="5 3 19 12 5 21 5 3" />
@@ -96,7 +96,7 @@ function HeroSection({ onOpenBooklet }: HeroSectionProps) {
             </div>
           </div>
 
-          <div className="relative flex min-h-[520px] items-center justify-center overflow-hidden bg-[#090d16] max-[768px]:min-h-[360px] max-[480px]:min-h-[260px] max-[480px]:flex-col max-[480px]:border-t max-[480px]:border-fuchsia-400/20 max-[480px]:bg-[#080d1e] max-[480px]:px-3.5 max-[480px]:py-8">
+          <div className="relative flex min-h-[520px] items-center justify-center overflow-hidden bg-[#090d16] max-[768px]:min-h-[340px] max-[480px]:min-h-[250px] max-[480px]:flex-col max-[480px]:border-t max-[480px]:border-fuchsia-400/20 max-[480px]:bg-[#080d1e] max-[480px]:px-4 max-[480px]:py-7">
             <img src={heroArtwork} alt="" aria-hidden="true" className="block h-full w-full animate-hero-drift object-cover will-change-transform max-[480px]:absolute max-[480px]:inset-0 max-[480px]:opacity-60" />
             <div className={`absolute left-[18px] top-4 z-10 w-80 overflow-hidden rounded-[5px] border-2 border-[#525a6b] bg-[linear-gradient(180deg,#d8dce4_0%,#b4bac6_45%,#9aa1af_100%)] font-mono shadow-[0_12px_28px_rgba(0,0,0,.75),inset_1px_1px_0_rgba(255,255,255,.9),inset_-1px_-1px_0_rgba(0,0,0,.45)] transition-[box-shadow] hover:shadow-[0_16px_36px_rgba(0,0,0,.85),0_0_16px_rgba(168,85,247,.25)] max-[768px]:w-[min(320px,calc(100%-24px))] max-[480px]:relative max-[480px]:left-auto max-[480px]:top-auto max-[480px]:w-full max-[480px]:max-w-[360px] ${windowShaded ? 'h-6' : ''} ${playerVisible ? '' : 'hidden'}`} id="winampPlayer">
               <div className="flex h-[18px] items-center justify-between border-b border-[#081224] bg-[linear-gradient(180deg,#1c3664_0%,#0e2040_50%,#162c54_100%)] px-1.5 py-0.5 max-[480px]:h-5 max-[480px]:px-2">
@@ -104,7 +104,7 @@ function HeroSection({ onOpenBooklet }: HeroSectionProps) {
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="#fbbf24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
                   <span className="font-[Aileron] text-[9.5px] font-black tracking-[1.5px] text-slate-300 [text-shadow:0_1px_2px_rgba(0,0,0,.8)]">WINAMP</span>
                 </div>
-                <div className="flex gap-0.5">
+                <div className="flex gap-0.5 max-[480px]:hidden">
                   <button type="button" className={playerWindowButton} title="Minimize" aria-label="Minimalkan pemutar" onClick={() => setPlayerVisible(false)}>_</button>
                   <button type="button" className={playerWindowButton} title="Windowshade Mode" aria-label={windowShaded ? 'Buka tampilan penuh' : 'Ringkas pemutar'} onClick={() => setWindowShaded((value) => !value)}>□</button>
                   <button type="button" className={`${playerWindowButton} hover:!bg-red-500`} title="Close Winamp" onClick={() => setPlayerVisible(false)}>&times;</button>
@@ -152,19 +152,19 @@ function HeroSection({ onOpenBooklet }: HeroSectionProps) {
                       <button type="button" className="rounded-sm border border-slate-500 bg-[linear-gradient(180deg,#f1f5f9_0%,#cbd5e1_50%,#94a3b8_100%)] px-1 text-[8px] font-bold text-slate-800 shadow-[inset_1px_1px_0_white]" aria-expanded={showPlaylist} onClick={() => setShowPlaylist((value) => !value)} title="Buka playlist">PL</button>
                       <button type="button" className="rounded-sm border border-slate-500 bg-[linear-gradient(180deg,#f1f5f9_0%,#cbd5e1_50%,#94a3b8_100%)] px-1 text-[8px] font-bold text-slate-800 shadow-[inset_1px_1px_0_white]" onClick={onOpenBooklet} title="Buka booklet">BK</button>
                     </div>
-                    <div className="mt-0.5 flex items-center justify-between gap-1.5 px-0.5 max-[480px]:px-1 max-[480px]:px-[10px] max-[480px]:pb-2 max-[480px]:pt-1.5">
-                      <div className="flex items-center gap-1 max-[480px]:gap-[5px]">
+                    <div className="mt-0.5 flex items-center justify-between gap-1.5 px-0.5 max-[480px]:flex-wrap max-[480px]:justify-center max-[480px]:gap-2 max-[480px]:px-2 max-[480px]:pb-2 max-[480px]:pt-1.5">
+                      <div className="flex items-center gap-1 max-[480px]:gap-1">
                         <button type="button" className={playerButton} onClick={() => changeTrack(-1)} title="Previous Track" aria-label="Track sebelumnya"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="11 19 2 12 11 5 11 19" /><polygon points="22 19 13 12 22 5 22 19" /></svg></button>
-                        <button type="button" className={`${playerButton} h-[22px] w-[22px] max-[480px]:h-6 max-[480px]:w-8`} onClick={() => { if (elapsed >= track.duration) setElapsed(0); setPlaying(true) }} title="Play" aria-label="Putar" disabled={playing}>{playing ? <svg width="9" height="9" viewBox="0 0 24 24" fill="#a855f7" aria-hidden="true"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg> : <svg width="10" height="10" viewBox="0 0 24 24" fill="#a855f7" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3" /></svg>}</button>
+                        <button type="button" className={`${playerButton} h-[22px] w-[22px]`} onClick={() => { if (elapsed >= track.duration) setElapsed(0); setPlaying(true) }} title="Play" aria-label="Putar" disabled={playing}>{playing ? <svg width="9" height="9" viewBox="0 0 24 24" fill="#a855f7" aria-hidden="true"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg> : <svg width="10" height="10" viewBox="0 0 24 24" fill="#a855f7" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3" /></svg>}</button>
                         <button type="button" className={playerButton} onClick={() => setPlaying(false)} title="Pause" aria-label="Jeda" disabled={!playing}><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg></button>
                         <button type="button" className={playerButton} onClick={() => { setPlaying(false); setElapsed(0) }} title="Stop" aria-label="Berhenti"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" /></svg></button>
                         <button type="button" className={playerButton} onClick={() => changeTrack(1)} title="Next Track" aria-label="Track berikutnya"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="13 19 22 12 13 5 13 19" /><polygon points="2 19 11 12 2 5 2 19" /></svg></button>
                       </div>
-                      <div className="flex items-center gap-1 text-slate-600 max-[480px]:max-w-[90px]">
+                      <div className="flex items-center gap-1 text-slate-600 max-[480px]:w-full max-[480px]:justify-center max-[480px]:gap-2">
                         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" /></svg>
-                        <div className="relative h-[5px] w-12 rounded-sm border border-gray-600 bg-gray-900 max-[480px]:w-[90px]">
-                          <div className="h-full rounded-sm bg-[linear-gradient(90deg,#10b981_0%,#fbbf24_70%,#ef4444_100%)]" style={{ width: `${volume}%` }} />
-                          <input aria-label="Volume" className="absolute inset-x-0 -top-[6px] h-[17px] w-full cursor-pointer opacity-0" max="100" min="0" onChange={(event) => setVolume(Number(event.currentTarget.value))} type="range" value={volume} />
+                        <div className="relative h-[5px] w-12 rounded-sm border border-gray-600 bg-gray-900 max-[480px]:h-11 max-[480px]:w-[min(180px,60vw)] max-[480px]:border-0 max-[480px]:bg-transparent">
+                          <div className="h-full rounded-sm bg-[linear-gradient(90deg,#10b981_0%,#fbbf24_70%,#ef4444_100%)] max-[480px]:absolute max-[480px]:inset-y-[19px] max-[480px]:h-[6px]" style={{ width: `${volume}%` }} />
+                          <input aria-label="Volume" className="absolute inset-x-0 -top-[6px] h-[17px] w-full cursor-pointer opacity-0 max-[480px]:inset-y-0 max-[480px]:h-11" max="100" min="0" onChange={(event) => setVolume(Number(event.currentTarget.value))} type="range" value={volume} />
                         </div>
                       </div>
                       <div className="flex items-center gap-1 max-[480px]:hidden">
