@@ -25,7 +25,7 @@ function LandingPage() {
   return (
     <>
       <HeroSection onOpenBooklet={() => openBooklet()} />
-      <main className="mx-auto flex w-[95%] max-w-[1280px] flex-col gap-16 px-0 pb-20 pt-8 max-[768px]:px-3.5 max-[768px]:pb-[60px] max-[768px]:pt-4">
+      <main className="mx-auto flex w-[95%] max-w-[1280px] flex-col gap-16 px-0 pb-20 pt-8 max-[768px]:w-full max-[768px]:gap-10 max-[768px]:px-4 max-[768px]:pb-12 max-[768px]:pt-4">
         <LombaSection
           onRegister={(lomba) => {
             const message = encodeURIComponent(

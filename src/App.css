@@ -12,7 +12,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  height: 50px;
+  height: 56px;
   background: linear-gradient(90deg, #d8b4fe 0%, #a7f3d0 25%, #fef08a 50%, #fbcfe8 75%, #bfdbfe 100%);
 }
 
@@ -25,7 +25,7 @@
 
 .site-navbar__brand {
   width: 88px;
-  height: 50px;
+  height: 56px;
   flex: 0 0 88px;
   display: flex;
   align-items: center;
@@ -95,6 +95,8 @@
 
 .site-navbar__menu-button {
   display: none;
+  width: 44px;
+  height: 44px;
   margin-left: auto;
   margin-right: 14px;
   padding: 7px;
@@ -110,6 +112,11 @@
   height: 2px;
   margin: 4px;
   background: #fff;
+}
+
+.site-navbar__menu-button:focus-visible {
+  outline: 3px solid var(--cakfest-lime);
+  outline-offset: 2px;
 }
 
 /* FAQ */
@@ -358,8 +365,8 @@
   position: absolute;
   right: 16px;
   bottom: 18px;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--cakfest-magenta);
   border-radius: 50%;
   color: #fff;
@@ -390,14 +397,15 @@
 
 @media (max-width: 900px) {
   .site-navbar__menu-button {
-    display: block;
+    display: grid;
+    place-content: center;
   }
 
   .site-navbar__nav {
     position: absolute;
-    top: 50px;
-    left: 14px;
-    right: 14px;
+    top: 56px;
+    left: 12px;
+    right: 12px;
     height: auto;
     display: none;
     padding: 14px;
@@ -415,6 +423,10 @@
   }
 
   .site-navbar__nav a {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 12px;
     color: var(--cakfest-white);
     text-align: center;
@@ -422,6 +434,9 @@
 
   .site-navbar__nav .site-navbar__cta {
     margin: 5px 0 0;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
   }
 
   .site-footer__grid {
@@ -470,13 +485,19 @@
     padding-left: 12px;
   }
 
+  .site-navbar__logo {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
   .site-navbar__nav {
     padding: 14px;
   }
 
   .faq-section {
     width: min(100% - 28px, 1040px);
-    padding: 64px 0 100px;
+    padding: 44px 0 72px;
   }
 
   .faq-section__heading {
@@ -484,7 +505,7 @@
   }
 
   .faq-section__heading h2 {
-    font-size: 25px;
+    font-size: clamp(25px, 7vw, 30px);
   }
 
   .faq-section__heading p {
@@ -498,7 +519,7 @@
 
   .faq-item button {
     padding: 14px;
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .faq-item__answer {
@@ -506,7 +527,7 @@
   }
 
   .faq-item__answer p {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .site-footer__grid {
@@ -514,6 +535,19 @@
     padding: 42px 0 30px;
     grid-template-columns: 1fr;
     gap: 29px;
+    text-align: center;
+  }
+
+  .site-footer__brand small {
+    margin-inline: auto;
+  }
+
+  .site-footer__column nav {
+    align-items: center;
+  }
+
+  .site-footer__column > a {
+    overflow-wrap: anywhere;
   }
 
   .site-footer__bottom {
@@ -529,5 +563,36 @@
   .site-footer__top {
     right: 14px;
     bottom: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-navbar__menu-button {
+    margin-right: 10px;
+  }
+
+  .site-navbar__nav {
+    left: 10px;
+    right: 10px;
+    padding: 10px;
+  }
+
+  .site-navbar__nav .site-navbar__cta {
+    min-height: 48px;
+  }
+
+  .faq-item button {
+    min-height: 56px;
+    gap: 10px;
+    padding: 13px 12px;
+    font-size: 14px;
+  }
+
+  .faq-item__answer p {
+    line-height: 1.7;
+  }
+
+  .site-footer__bottom {
+    padding-bottom: 72px;
   }
 }

@@ -21,7 +21,7 @@ function CardLomba({ lomba, onRegister, onBooklet }: CardLombaProps) {
         maskRepeat: 'no-repeat',
       }}
     >
-      <div className={`relative h-[155px] overflow-hidden rounded-t-2xl border-b-2 border-dashed border-[#192271]/35 bg-black ${lomba.code === 'CCC' ? 'h-[185px] max-[480px]:h-[135px]' : 'max-[480px]:h-[135px]'}`}>
+      <div className={`relative h-[155px] overflow-hidden rounded-t-2xl border-b-2 border-dashed border-[#192271]/35 bg-black ${lomba.code === 'CCC' ? 'h-[185px] max-[480px]:h-[160px]' : 'max-[480px]:h-[160px]'}`}>
         <img
           alt={lomba.imageAlt}
           className="block h-full w-full object-cover brightness-90 transition-transform duration-300 group-hover:scale-[1.04]"
@@ -32,17 +32,17 @@ function CardLomba({ lomba, onRegister, onBooklet }: CardLombaProps) {
           <span>{lomba.badge}</span>
         </div>
       </div>
-      <div className="relative z-[2] flex flex-1 flex-col p-5 px-[22px] pb-[22px] max-[480px]:px-3.5 max-[480px]:pb-3">
+      <div className="relative z-[2] flex flex-1 flex-col p-5 px-[22px] pb-[22px] max-[480px]:px-4 max-[480px]:pb-4 max-[480px]:pt-4">
         <h3 className={`mb-1 font-[Aileron] text-xl leading-[1.2] font-black tracking-[-.3px] ${lomba.code === 'MLBB' ? 'text-[#a90087]' : 'text-[#192271]'} max-[480px]:text-lg`}>
           {lomba.name}
         </h3>
         <p className="mb-2 mt-0.5 font-[Aileron] text-[11.5px] leading-[1.35] font-extrabold tracking-wide text-[#a90087] uppercase max-[480px]:mb-1.5 max-[480px]:text-xs">
           {lomba.tagline}
         </p>
-        <p className="mb-3.5 text-[13.5px] leading-relaxed font-medium text-slate-700 max-[480px]:mb-2.5 max-[480px]:text-sm max-[480px]:leading-relaxed">
+        <p className="mb-3.5 text-[13.5px] leading-relaxed font-medium text-slate-700 max-[480px]:mb-2.5 max-[480px]:text-[15px] max-[480px]:leading-relaxed">
           {lomba.description}
         </p>
-        <div className="mt-auto mb-3.5 grid grid-cols-2 gap-2.5 rounded-lg border border-[#192271]/[.16] border-t-2 border-t-dashed border-t-[#192271]/30 bg-white/85 p-2.5 px-3">
+        <div className="mt-auto mb-3.5 grid grid-cols-2 gap-2.5 rounded-lg border border-[#192271]/[.16] border-t-2 border-t-dashed border-t-[#192271]/30 bg-white/85 p-2.5 px-3 max-[360px]:grid-cols-1 max-[360px]:gap-2">
           <div className="flex flex-col">
             <span className="font-[Aileron] text-[10px] font-extrabold tracking-wide text-slate-600 uppercase">TOTAL HADIAH</span>
             <strong className="font-[Aileron] text-sm font-black text-[#192271]">{lomba.prize}</strong>
@@ -64,7 +64,7 @@ function CardLomba({ lomba, onRegister, onBooklet }: CardLombaProps) {
             DAFTAR SEKARANG
           </button>
           <button
-            className="inline-flex h-11 min-h-11 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-[1.5px] border-cyan-300/50 bg-[linear-gradient(135deg,#090e24_0%,#1e293b_60%,#0f172a_100%)] px-4 text-[11.5px] tracking-[.6px] text-slate-100 uppercase shadow-[0_4px_12px_rgba(0,0,0,.35),inset_0_1px_1px_rgba(255,255,255,.25)] transition hover:-translate-y-0.5 hover:border-white hover:bg-[linear-gradient(135deg,#00f0ff_0%,#0284c7_60%,#192271_100%)] hover:text-[#04101e] active:scale-[.97] max-[499px]:h-[42px] max-[499px]:w-full"
+            className="inline-flex h-11 min-h-11 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border-[1.5px] border-cyan-300/50 bg-[linear-gradient(135deg,#090e24_0%,#1e293b_60%,#0f172a_100%)] px-4 text-[11.5px] tracking-[.6px] text-slate-100 uppercase shadow-[0_4px_12px_rgba(0,0,0,.35),inset_0_1px_1px_rgba(255,255,255,.25)] transition hover:-translate-y-0.5 hover:border-white hover:bg-[linear-gradient(135deg,#00f0ff_0%,#0284c7_60%,#192271_100%)] hover:text-[#04101e] active:scale-[.97] max-[499px]:h-12 max-[499px]:min-h-12 max-[499px]:w-full"
             onClick={() => onBooklet(lomba)}
             type="button"
           >
