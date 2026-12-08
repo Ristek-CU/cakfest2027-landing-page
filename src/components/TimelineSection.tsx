@@ -103,7 +103,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
   return (
     <section
       id={id}
-      className={`w-full max-w-[1140px] mx-auto px-4 sm:px-6 py-12 md:py-20 ${className}`}
+      className={`w-full max-w-[1140px] mx-auto px-4 sm:px-6 py-9 sm:py-12 md:py-20 ${className}`}
     >
       {/* Section Header */}
       <div className="text-center max-w-[860px] mx-auto mb-10 md:mb-12">
@@ -178,7 +178,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
           </div>
         </div>
 
-        <div className="space-y-3 p-4 md:hidden" aria-label={`Agenda ${currentMonth.label}`}>
+        <div className="space-y-3 p-3 sm:p-4 md:hidden" aria-label={`Agenda ${currentMonth.label}`}>
           {monthEvents.map((event) => (
             <button
               key={event.date}
@@ -310,9 +310,9 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
             </div>
 
             {/* Middle: Content + Venue Box */}
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-7">
+            <div className="flex min-w-0 flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 mb-6 sm:mb-7">
               {/* Left Column: Title & Description */}
-              <div className="max-w-2xl">
+              <div className="min-w-0 max-w-2xl">
                 <h3 className="text-xl sm:text-2xl md:text-[28px] font-black text-white font-['Aileron',sans-serif] mb-2 leading-tight">
                   {selectedEvent.title}
                 </h3>
@@ -322,7 +322,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
               </div>
 
               {/* Right Column: Venue Box */}
-              <div className="bg-[#060a1c] border border-[#232d5b] rounded-2xl p-4 sm:p-5 flex items-center gap-3.5 shrink-0 shadow-inner">
+              <div className="min-w-0 bg-[#060a1c] border border-[#232d5b] rounded-2xl p-3.5 sm:p-5 flex items-center gap-3.5 shadow-inner">
                 <div className="w-10 h-10 rounded-xl bg-[#21163e] border border-[#48296d] flex items-center justify-center shrink-0">
                   <svg
                     width="20"
@@ -342,7 +342,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
                   <div className="text-[9.5px] sm:text-[10.5px] font-bold tracking-widest text-[#8592af] uppercase font-['JetBrains_Mono',monospace]">
                     LOKASI PELAKSANAAN:
                   </div>
-                  <div className="text-sm sm:text-base font-extrabold text-white mt-0.5 font-['Aileron',sans-serif]">
+                  <div className="break-words text-sm sm:text-base font-extrabold text-white mt-0.5 font-['Aileron',sans-serif]">
                     {selectedEvent.venue}
                   </div>
                 </div>
@@ -354,7 +354,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setShowRundownTable(!showRundownTable)}
-                className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full text-xs sm:text-[13px] font-bold text-white font-['Aileron',sans-serif] bg-[#0c132f] hover:bg-[#141d45] border border-[#2a3668] hover:border-[#fd47d6]/60 transition-all duration-200 cursor-pointer shadow-md"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 px-3 py-2.5 rounded-full text-xs sm:w-auto sm:gap-2.5 sm:px-6 sm:text-[13px] font-bold text-white font-['Aileron',sans-serif] bg-[#0c132f] hover:bg-[#141d45] border border-[#2a3668] hover:border-[#fd47d6]/60 transition-all duration-200 cursor-pointer shadow-md"
               >
                 <svg
                   width="16"
