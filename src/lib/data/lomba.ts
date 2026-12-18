@@ -47,8 +47,8 @@ export const dataLomba: Lomba[] = [
     description:
       'Penilaian dilakukan oleh juri menggunakan papan nilai, bukan bagan pertandingan. Skor tiap kriteria dijumlahkan untuk menentukan total nilai dan peringkat akhir.',
     badge: 'BUSINESS COMPETITION',
-    prize: 'Informasi menyusul',
-    registrationFee: 'Informasi menyusul',
+    prize: 'Rp 1.200.000',
+    registrationFee: 'Rp 45.000 / Tim (Batch 1)\nRp 65.000 / Tim (Batch 2)',
     image: cccImage,
     imageAlt: 'Arena kompetisi Cakrawala Champions Challenge',
   },
@@ -59,8 +59,8 @@ export const dataLomba: Lomba[] = [
     description:
       'Karya dinilai oleh juri menggunakan papan nilai, bukan bagan pertandingan. Skor tiap kriteria dijumlahkan untuk menentukan total nilai dan peringkat akhir.',
     badge: 'DESIGN COMPETITION',
-    prize: 'Informasi menyusul',
-    registrationFee: 'Informasi menyusul',
+    prize: 'Rp 750.000',
+    registrationFee: 'Rp 25.000 / Orang (Batch 1)\nRp 35.000 / Orang (Batch 2)',
     image: tariImage,
     imageAlt: 'Pertunjukan tari tradisional dan kreasi',
   },

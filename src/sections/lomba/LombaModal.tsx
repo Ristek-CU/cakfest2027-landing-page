@@ -28,7 +28,7 @@ function LombaModal({ modal, onClose }: LombaModalProps) {
         </div>
         <div className="min-w-0">
           <h3 className="mb-1 font-[Aileron] text-[15px] font-extrabold text-white">{lomba ? lomba.name : 'Buku Pedoman Teknis & Regulasi Peserta v2.4'}</h3>
-          <p className="mb-2 text-[13px] leading-relaxed text-slate-300">
+          <p className="mb-2 whitespace-pre-line text-[13px] leading-relaxed text-slate-300">
             {lomba
               ? `${lomba.tagline}. ${lomba.description}`
               : 'Berisi seluruh regulasi pertandingan 6 cabor, ketentuan peserta, tata tertib panggung, sistem poin decathlon CCC, jadwal technical meeting, dan format walk-out.'}

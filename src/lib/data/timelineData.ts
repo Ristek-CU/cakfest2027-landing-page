@@ -86,7 +86,7 @@ export const TIMELINE_SECTION_DATA: TimelineSectionConfig = {
       time: 'Senin, 30 Nov 2026 // Pukul 23.59 WIB',
       tag: 'REGISTRASI RESMI',
       type: 'warning',
-      desc: 'Batas akhir submit formulir online dan pendaftaran tim untuk seluruh 6 cabang kompetisi Cakfest Vol.2. Pastikan seluruh berkas KTM delegasi telah lengkap.',
+      desc: 'Batas akhir submit formulir online dan pendaftaran tim untuk seluruh 4 cabang kompetisi Cakfest Vol.2. Pastikan seluruh berkas KTM delegasi telah lengkap.',
     },
     {
       date: '2026-12-01',

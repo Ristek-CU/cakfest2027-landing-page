@@ -8,4 +8,18 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  server: {
+    proxy: {
+      '/api/auth': {
+        target: 'https://superapp.sga-cakrawala.org',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/auth/, '/auth/v1'),
+      },
+      '/api/cakfest': {
+        target: 'https://superapp.sga-cakrawala.org',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/cakfest/, '/cakfest/v1'),
+      },
+    },
+  },
 })

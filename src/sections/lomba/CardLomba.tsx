@@ -49,7 +49,7 @@ function CardLomba({ lomba, onRegister, onBooklet }: CardLombaProps) {
           </div>
           <div className="flex flex-col">
             <span className="font-[Aileron] text-[10px] font-extrabold tracking-wide text-slate-600 uppercase">BIAYA REGISTRASI</span>
-            <strong className="font-[Aileron] text-sm font-black text-[#a90087]">{lomba.registrationFee}</strong>
+            <strong className="font-[Aileron] text-sm font-black whitespace-pre-line text-[#a90087]">{lomba.registrationFee}</strong>
           </div>
         </div>
         <div className="mt-3.5 flex w-full items-center gap-2.5 max-[499px]:flex-col max-[499px]:gap-2">

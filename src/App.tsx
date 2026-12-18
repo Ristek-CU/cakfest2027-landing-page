@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useState, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import './App.css'
 import background from './assets/Background.webp'
@@ -10,6 +10,33 @@ import Navbar from './components/Navbar'
 import LombaModal from './sections/lomba/LombaModal'
 import LombaSection from './sections/lomba/LombaSection'
 import HeroSection from './sections/hero/HeroSection'
+import CmsRoutes from './cms/app/CmsRoutes'
+
+function PublicSite({ children }: { children: ReactNode }) {
+  return (
+    <div className="relative isolate min-h-screen overflow-clip">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#080d18]">
+        <div className="absolute inset-0 animate-hero-drift bg-cover bg-[center_top] opacity-[.82] will-change-transform" style={{ backgroundImage: `url(${background})` }} />
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: 'radial-gradient(circle at 18% 15%, rgba(253,71,214,.16) 0%, transparent 45%), radial-gradient(circle at 82% 45%, rgba(224,255,0,.12) 0%, transparent 40%), radial-gradient(circle at 20% 70%, rgba(253,71,214,.14) 0%, transparent 45%), radial-gradient(circle at 50% 92%, rgba(68,43,130,.3) 0%, transparent 50%)',
+          }}
+        />
+        <div
+          className="absolute inset-0 opacity-70"
+          style={{
+            backgroundImage: 'linear-gradient(to right, rgba(168,85,247,.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(168,85,247,.035) 1px, transparent 1px)',
+            backgroundSize: '40px 40px',
+          }}
+        />
+      </div>
+      <Navbar />
+      {children}
+      <Footer />
+    </div>
+  )
+}
 
 function LandingPage() {
   const [modal, setModal] = useState<LombaModalState | null>(null)
@@ -48,33 +75,14 @@ function LandingPage() {
 
 function App() {
   return (
-    <div className="relative isolate min-h-screen overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#080d18]">
-        <div className="absolute inset-0 animate-hero-drift bg-cover bg-[center_top] opacity-[.82] will-change-transform" style={{ backgroundImage: `url(${background})` }} />
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: 'radial-gradient(circle at 18% 15%, rgba(253,71,214,.16) 0%, transparent 45%), radial-gradient(circle at 82% 45%, rgba(224,255,0,.12) 0%, transparent 40%), radial-gradient(circle at 20% 70%, rgba(253,71,214,.14) 0%, transparent 45%), radial-gradient(circle at 50% 92%, rgba(68,43,130,.3) 0%, transparent 50%)',
-          }}
-        />
-        <div
-          className="absolute inset-0 opacity-70"
-          style={{
-            backgroundImage: 'linear-gradient(to right, rgba(168,85,247,.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(168,85,247,.035) 1px, transparent 1px)',
-            backgroundSize: '40px 40px',
-          }}
-        />
-      </div>
-      <BrowserRouter>
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/pillars/:slug" element={<PillarDetailPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-        <Footer />
-      </BrowserRouter>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/cms/*" element={<CmsRoutes />} />
+        <Route path="/" element={<PublicSite><LandingPage /></PublicSite>} />
+        <Route path="/pillars/:slug" element={<PublicSite><PillarDetailPage /></PublicSite>} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
